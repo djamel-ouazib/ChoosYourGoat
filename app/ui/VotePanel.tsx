@@ -1,32 +1,6 @@
 'use client'
 import Image from 'next/image'
-import {
-    messi,
-    cr7,
-    OnePiece,
-    NarutoShippuden,
-    PrisonBreak,
-    BreakingBad,
-    Pepsi,
-    CocaCola,
-    BurgerKing,
-    Macdonalds,
-    Adidas,
-    Nike,
-    Playstation,
-    xbox,
-    mercedes,
-    bmw,
-    BradPite,
-    LeonardoDiCaprio,
-    QuentinTarantino,
-    ChristopherNolan,
-    kaiCenat,
-    ishowspeed,
-    votesList,
-    khabib,
-    Conor,
-} from '../lib/dataFolder'
+import { votesList } from '../lib/dataFolder'
 import { useState } from 'react'
 export default function VotePanel() {
     const [nextVote, setNextVote] = useState<number>(0)
