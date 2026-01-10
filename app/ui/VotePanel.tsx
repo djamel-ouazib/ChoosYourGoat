@@ -23,11 +23,13 @@ import {
     ChristopherNolan,
     kaiCenat,
     ishowspeed,
-    conor,
+    votesList,
     khabib,
+    Conor,
 } from '../lib/dataFolder'
 import { useState } from 'react'
 export default function VotePanel() {
+    const [nextVote, setNextVote] = useState<number>(0)
     const [messiVote, setMessiVote] = useState<number>(0)
     const [next, setNext] = useState<string>('Next')
     const [show, setShow] = useState<boolean>(false)
@@ -37,14 +39,17 @@ export default function VotePanel() {
     }
     const reset = () => {
         setMessiVote(0)
+        if (show && nextVote < 10) {
+            setNextVote((prev) => prev + 1)
+        }
         setShow(false)
     }
     return (
         <div className="w-full h-full flex relatie">
             <div className="  flex-1 relative cursor-pointer  hover:opacity-80 transition">
                 <Image
-                    src={conor.image}
-                    alt="conor"
+                    src={votesList[nextVote].image1.src}
+                    alt={votesList[nextVote].slug}
                     fill
                     className="object-cover"
                 />
@@ -53,7 +58,7 @@ export default function VotePanel() {
                         className="text-black leading-1 mb-1 tracking-wide text-sm w-auto h-5 py-3 px-4 z-50 bg-white cursor-pointer "
                         onClick={() => handlVote()}
                     >
-                        {conor.name}
+                        {votesList[nextVote].image1.name}
                     </button>
                     {show ? (
                         <div>
@@ -82,7 +87,7 @@ export default function VotePanel() {
 
             <div className="  flex-1 relative cursor-pointer  hover:opacity-80 transition">
                 <Image
-                    src={khabib.image}
+                    src={votesList[nextVote].image2.src}
                     alt="cr7"
                     fill
                     className="object-cover"
@@ -92,7 +97,7 @@ export default function VotePanel() {
                         className="text-black  leading-1 mb-1 tracking-wide text-sm w-auto h-7 py-3 px-4 z-50 bg-white cursor-pointer "
                         onClick={() => handlVote()}
                     >
-                        {khabib.name}
+                        {votesList[nextVote].image2.name}
                     </button>
                     {show ? (
                         <div>
@@ -101,7 +106,8 @@ export default function VotePanel() {
                             </div>
                             <div>
                                 <p className="text-white -rotate-6 bg-black w-auto px-4 translate-y-1  ">
-                                    ({messiVote}) numbers of votes
+                                    ({votesList[nextVote].image2.votes}) numbers
+                                    of votes
                                 </p>
                             </div>
                         </div>
