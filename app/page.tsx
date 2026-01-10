@@ -8,7 +8,7 @@ export default function Home() {
                 <h1 className="text-zinc-200 mb-2 text-center text-5xl font-extralight tracking-wide cursor-pointer hover:text-zinc-50 ">
                     Choose Your Goat
                 </h1>
-                <p className="text-center text-zinc-400 tracking-wider">
+                <p className="text-center text-red-400 tracking-wider">
                     Who Is the Greatest Of All Time ?
                 </p>
             </div>
