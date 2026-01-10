@@ -143,12 +143,3 @@ export const votesList = [
         },
     },
 ]
-
-export const khabib = {
-    name: 'Khabib Nurmagomedov',
-    image: '/images/khabib.jpg',
-}
-export const Conor = {
-    name: 'Khabib Nurmagomedov',
-    image: '/images/conor.webp',
-}
