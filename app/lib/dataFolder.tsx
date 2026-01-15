@@ -1,4 +1,6 @@
-export const votesList = [
+import { Vote } from './definitions'
+
+export const votesList: Vote[] = [
     {
         slug: 'messi-vs-ronaldo',
         image1: {

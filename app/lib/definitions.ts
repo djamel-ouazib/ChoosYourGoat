@@ -1,5 +1,4 @@
 export type Vote = {
-    id: string
     slug: string
     image1: {
         name: string
@@ -11,4 +10,15 @@ export type Vote = {
         src: string
         votes: number
     }
+}
+
+export type voteList = {
+    id: number
+    slug: string
+    image1Name: string
+    image1Src: string
+    image1Votes: number
+    image2Name: string
+    image2Src: string
+    image2Votes: number
 }

@@ -2,7 +2,12 @@
 import Image from 'next/image'
 import { votesList } from '../lib/dataFolder'
 import { useState } from 'react'
-export default function VotePanel() {
+import { voteList as VoteType } from '../lib/definitions'
+type VotePanelProps = {
+    voteList: VoteType[] // tableau de votes venant de Prisma
+}
+
+export default function VotePanel({ voteList }: VotePanelProps) {
     const [nextVote, setNextVote] = useState<number>(0)
     const [messiVote, setMessiVote] = useState<number>(0)
     const [next, setNext] = useState<string>('Next')
@@ -18,6 +23,7 @@ export default function VotePanel() {
         }
         setShow(false)
     }
+
     return (
         <div className="w-full h-full flex relatie">
             <div className="  flex-1 relative cursor-pointer  hover:opacity-80 transition">
